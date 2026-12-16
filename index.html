@@ -1,0 +1,1325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bruce Lee — Full-stack software engineer</title>
+    <meta
+      name="description"
+      content="Bruce Lee’s programming portfolio. Run JavaScript examples, review Python changes and explore open-source applications through their code and original diagrams."
+    />
+    <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        if (localStorage.getItem("bl-color") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <script defer src="src/stream.js"></script>
+    <script defer src="src/events.js"></script>
+    <script defer src="src/search.js"></script>
+    <script defer src="portfolio.js"></script>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+    >
+      <defs>
+        <symbol
+          id="icon-code-xml"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m18 16 4-4-4-4" />
+          <path d="m6 8-4 4 4 4" />
+          <path d="m14.5 4-5 16" />
+        </symbol>
+        <symbol
+          id="icon-moon"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+          />
+        </symbol>
+        <symbol
+          id="icon-sun"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </symbol>
+        <symbol
+          id="icon-github"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+          />
+        </symbol>
+        <symbol
+          id="icon-menu"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 5h16" />
+          <path d="M4 12h16" />
+          <path d="M4 19h16" />
+        </symbol>
+        <symbol
+          id="icon-git-branch"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M15 6a9 9 0 0 0-9 9V3" />
+          <circle cx="18" cy="6" r="3" />
+          <circle cx="6" cy="18" r="3" />
+        </symbol>
+        <symbol
+          id="icon-book-open"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 5v16" />
+          <path
+            d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"
+          />
+        </symbol>
+        <symbol
+          id="icon-copy"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+        </symbol>
+        <symbol
+          id="icon-check"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5" />
+        </symbol>
+        <symbol
+          id="icon-terminal"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 19h8" />
+          <path d="m4 17 6-6-6-6" />
+        </symbol>
+        <symbol
+          id="icon-play"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+        </symbol>
+        <symbol
+          id="icon-maximize-2"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M15 3h6v6" />
+          <path d="m21 3-7 7" />
+          <path d="m3 21 7-7" />
+          <path d="M9 21H3v-6" />
+        </symbol>
+        <symbol
+          id="icon-git-commit-horizontal"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="3" />
+          <line x1="3" x2="9" y1="12" y2="12" />
+          <line x1="15" x2="21" y1="12" y2="12" />
+        </symbol>
+        <symbol
+          id="icon-circle-check"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="m16 9-5.5 5.5L8 12" />
+        </symbol>
+        <symbol
+          id="icon-x"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </symbol>
+        <symbol
+          id="icon-zoom-out"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" x2="16.65" y1="21" y2="16.65" />
+          <line x1="8" x2="14" y1="11" y2="11" />
+        </symbol>
+        <symbol
+          id="icon-rotate-ccw"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+        </symbol>
+        <symbol
+          id="icon-zoom-in"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" x2="16.65" y1="21" y2="16.65" />
+          <line x1="11" x2="11" y1="8" y2="14" />
+          <line x1="8" x2="14" y1="11" y2="11" />
+        </symbol>
+      </defs>
+    </svg>
+    <a href="#samples" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap top">
+        <a class="brand" href="#samples"
+          ><span class="brandicon"
+            ><svg class="ico code-xml" aria-hidden="true"><use href="#icon-code-xml"></use></svg
+          ></span>
+          brucelee070195</a
+        >
+        <nav aria-label="Portfolio" id="navigation">
+          <a href="#samples">Code samples</a><a href="#repositories">Repositories</a
+          ><a href="#studies">Open source</a><a href="#firmware">Firmware</a>
+        </nav>
+        <div class="tools">
+          <button
+            type="button"
+            class="iconbtn"
+            id="theme"
+            aria-label="Switch color theme"
+            title="Switch color theme"
+          >
+            <svg class="ico moon" aria-hidden="true"><use href="#icon-moon"></use></svg
+            ><svg class="ico sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+          </button>
+          <a
+            class="github-link"
+            href="https://github.com/brucelee070195"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><svg class="ico github" aria-hidden="true"><use href="#icon-github"></use></svg>GitHub</a
+          ><button
+            type="button"
+            id="mobile"
+            class="iconbtn"
+            aria-label="Menu"
+            title="Menu"
+            aria-expanded="false"
+            aria-controls="navigation"
+          >
+            <svg class="ico menu" aria-hidden="true"><use href="#icon-menu"></use></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero" id="samples" aria-labelledby="name">
+        <div class="wrap herogrid">
+          <div class="intro">
+            <p class="eyebrow">Full-stack software engineer</p>
+            <h1 id="name">Bruce Lee<span>.</span></h1>
+            <p class="lead">
+              I build AI assistants, web applications and the APIs behind them with Python, TypeScript
+              and Go.
+            </p>
+            <div class="ctas">
+              <a class="btn primary" href="#repositories"
+                ><svg class="ico git-branch" aria-hidden="true"><use href="#icon-git-branch"></use></svg
+                >View repositories</a
+              ><a class="btn secondary" href="#studies"
+                ><svg class="ico book-open" aria-hidden="true"><use href="#icon-book-open"></use></svg
+                >Open source</a
+              >
+            </div>
+          </div>
+          <div class="editor" aria-label="Interactive JavaScript code samples">
+            <div class="filenames" role="group" aria-label="Select source file">
+              <button class="file" data-file="stream" aria-pressed="true"><b>JS</b>stream.js</button
+              ><button class="file" data-file="events" aria-pressed="false"><b>JS</b>events.js</button
+              ><button class="file" data-file="search" aria-pressed="false"><b>JS</b>search.js</button>
+              <button aria-label="Copy function" title="Copy function" id="copy" class="iconbtn">
+                <svg class="ico copy" aria-hidden="true"><use href="#icon-copy"></use></svg
+                ><svg class="ico check" aria-hidden="true"><use href="#icon-check"></use></svg>
+              </button>
+            </div>
+            <pre
+              tabindex="0"
+              id="code"
+              aria-label="JavaScript function"
+            ><code>function* readStream(chunks) {
+  for (const chunk of chunks) {
+    const { text, done, error } = chunk;
+    if (error) throw Error(error);
+    if (text) yield text;
+    if (done === true) return;
+  }
+  throw Error(&quot;Incomplete response&quot;);
+}</code></pre>
+            <div class="runbar">
+              <div>
+                <svg class="ico terminal" aria-hidden="true"><use href="#icon-terminal"></use></svg
+                ><span id="current">Stream validation</span>
+              </div>
+              <button id="try" class="run">
+                <svg class="ico play" aria-hidden="true"><use href="#icon-play"></use></svg>Run code
+              </button>
+            </div>
+            <span class="vh" aria-live="polite" id="copied"></span>
+          </div>
+        </div>
+      </section>
+      <div class="strip">
+        <ul class="wrap tech" aria-label="Programming tools">
+          <li><img class="ico python" src="assets/marks/python.svg" alt="" />Python</li>
+          <li><img class="ico typescript" src="assets/marks/typescript.svg" alt="" />TypeScript</li>
+          <li><img class="ico react" src="assets/marks/react.svg" alt="" />React</li>
+          <li><img class="ico nodedotjs" src="assets/marks/nodedotjs.svg" alt="" />Node.js</li>
+          <li><img class="ico go" src="assets/marks/go.svg" alt="" />Go</li>
+          <li><img class="ico postgresql" src="assets/marks/postgresql.svg" alt="" />PostgreSQL</li>
+          <li><img class="ico docker" src="assets/marks/docker.svg" alt="" />Docker</li>
+          <li><img class="ico googlecloud" src="assets/marks/googlecloud.svg" alt="" />Google Cloud</li>
+        </ul>
+      </div>
+      <section class="wrap block" id="repositories" aria-labelledby="repotitle">
+        <div class="headline">
+          <h2 id="repotitle">GitHub repositories</h2>
+          <a
+            class="act"
+            href="https://github.com/brucelee070195?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><svg class="ico github" aria-hidden="true"><use href="#icon-github"></use></svg>All
+            repositories</a
+          >
+        </div>
+        <article class="feature" id="agents">
+          <figure class="gallery">
+            <div class="frame">
+              <a
+                class="enlarge"
+                href="assets/images/agents.jpg"
+                aria-label="Enlarge agent console for Airline support agents"
+              >
+                <img
+                  loading="lazy"
+                  width="3020"
+                  height="1470"
+                  src="assets/images/agents.jpg"
+                  alt="The seat booking agent and passenger chat shown side by side in the OpenAI airline demo." />
+                <span class="expand"
+                  ><svg class="ico maximize-2" aria-hidden="true">
+                    <use href="#icon-maximize-2"></use></svg></span
+              ></a>
+              <div class="attribution">
+                <a
+                  class=""
+                  href="https://github.com/openai/openai-cs-agents-demo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >OpenAI</a
+                >
+                · <a href="assets/licenses/agents.txt" target="_blank" rel="noopener">License</a>
+              </div>
+            </div>
+            <figcaption><span>Agent console</span></figcaption>
+          </figure>
+          <div class="summary">
+            <div class="path">
+              <svg class="ico git-branch" aria-hidden="true"><use href="#icon-git-branch"></use></svg
+              ><a
+                class=""
+                href="https://github.com/brucelee070195/CS-OpenAI-Agents"
+                target="_blank"
+                rel="noopener noreferrer"
+                >CS-OpenAI-Agents</a
+              >
+              ·
+              <a
+                class=""
+                href="https://github.com/openai/openai-cs-agents-demo"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Upstream</a
+              >
+            </div>
+            <h3>Airline support agents</h3>
+            <div class="stack">Python · FastAPI · Next.js</div>
+            <p>
+              A passenger asks about Wi-Fi, then changes seats. As the conversation moves between agents,
+              a FastAPI endpoint sends the current state to the dashboard and streams updates until the
+              client disconnects.
+            </p>
+            <div class="links">
+              <a
+                class="act"
+                href="https://github.com/brucelee070195/CS-OpenAI-Agents/blob/main/python-backend/main.py#L77-L95"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg class="ico code-xml" aria-hidden="true"><use href="#icon-code-xml"></use></svg
+                >State stream</a
+              ><a
+                class="act"
+                href="https://github.com/brucelee070195/CS-OpenAI-Agents/blob/main/ui/app/page.tsx#L109-L125"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg class="ico book-open" aria-hidden="true"><use href="#icon-book-open"></use></svg
+                >Interface</a
+              >
+            </div>
+          </div>
+        </article>
+        <div class="repo-pair">
+          <article id="chatbot">
+            <div class="summary">
+              <div class="path">
+                <svg class="ico git-branch" aria-hidden="true"><use href="#icon-git-branch"></use></svg
+                ><a
+                  class=""
+                  href="https://github.com/brucelee070195/LLM-AI-Chatbot"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >LLM-AI-Chatbot</a
+                >
+                ·
+                <a
+                  class=""
+                  href="https://github.com/streamlit/llm-examples"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Upstream</a
+                >
+              </div>
+              <h3>Streamlit AI chatbot</h3>
+              <div class="stack">Python · Streamlit · pytest</div>
+              <p>
+                I fixed import ordering in the chatbot, example pages and tests. The next GitHub Actions
+                run passed both the app check and the test report step.
+              </p>
+              <div class="links">
+                <a
+                  class="act"
+                  href="https://github.com/brucelee070195/LLM-AI-Chatbot/compare/93f674f4fce85ff5945c28717b4e1a04bfae0587...f56cff156f6f1ad0937409ad29828e02b7a64cc5"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><svg class="ico git-commit-horizontal" aria-hidden="true">
+                    <use href="#icon-git-commit-horizontal"></use></svg
+                  >My changes</a
+                ><a
+                  class="act passed"
+                  href="https://github.com/brucelee070195/LLM-AI-Chatbot/actions/runs/49823167405"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><svg class="ico circle-check" aria-hidden="true">
+                    <use href="#icon-circle-check"></use></svg
+                  >Passing run</a
+                >
+              </div>
+            </div>
+          </article>
+          <article id="python-client">
+            <div class="summary">
+              <div class="path">
+                <svg class="ico git-branch" aria-hidden="true"><use href="#icon-git-branch"></use></svg
+                ><a
+                  class=""
+                  href="https://github.com/brucelee070195/Python-Library"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Python-Library</a
+                >
+                ·
+                <a
+                  class=""
+                  href="https://github.com/ollama/ollama-python"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Upstream</a
+                >
+              </div>
+              <h3>Python streaming client</h3>
+              <div class="stack">Python · HTTPX · Ollama</div>
+              <p>
+                What if a connection drops mid-answer? The client reads each JSON record as it arrives
+                and raises an error if a chat or generation stream ends without a completion flag.
+              </p>
+              <div class="links">
+                <a
+                  class="act"
+                  href="https://github.com/brucelee070195/Python-Library/blob/main/ollama/_client.py#L180-L208"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><svg class="ico code-xml" aria-hidden="true"><use href="#icon-code-xml"></use></svg
+                  >Stream reader</a
+                ><button class="act" data-run="stream">
+                  <svg class="ico play" aria-hidden="true"><use href="#icon-play"></use></svg>Try a
+                  stream
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="studies" id="studies" aria-labelledby="studytitle">
+        <div class="wrap block">
+          <h2 id="studytitle">Open-source studies</h2>
+          <p class="subtitle">
+            My notes on how other teams solve programming problems, with their original diagrams and
+            screenshots.
+          </p>
+          <nav class="index" aria-label="Study topics">
+            <a href="#cloud">Cloud services</a><a href="#ai">AI &amp; search</a
+            ><a href="#web">Web applications</a><a href="#desktop">Desktop &amp; mobile</a>
+          </nav>
+          <section class="group" id="cloud">
+            <h3>Cloud services</h3>
+            <div class="pair">
+              <article id="astronomy">
+                <figure class="gallery">
+                  <div class="frame">
+                    <a
+                      class="enlarge"
+                      href="assets/images/map.png"
+                      aria-label="Enlarge service map for OpenTelemetry Astronomy Shop"
+                    >
+                      <img
+                        loading="lazy"
+                        width="2450"
+                        height="1570"
+                        src="assets/images/map.png"
+                        alt="Jaeger service dependency diagram for the OpenTelemetry Astronomy Shop." />
+                      <span class="expand"
+                        ><svg class="ico maximize-2" aria-hidden="true">
+                          <use href="#icon-maximize-2"></use></svg></span
+                    ></a>
+                    <div class="attribution">
+                      <a
+                        class=""
+                        href="https://opentelemetry.io/docs/demo/screenshots/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >OpenTelemetry authors</a
+                      >
+                      · <a href="assets/licenses/otel.txt" target="_blank" rel="noopener">License</a>
+                    </div>
+                  </div>
+                  <div class="frame" hidden>
+                    <a
+                      class="enlarge"
+                      href="assets/images/trace.png"
+                      aria-label="Enlarge checkout trace for OpenTelemetry Astronomy Shop"
+                    >
+                      <img
+                        loading="lazy"
+                        width="1289"
+                        height="636"
+                        src="assets/images/trace.png"
+                        alt="The sample Jaeger trace spans 77.88 milliseconds across ten services." />
+                      <span class="expand"
+                        ><svg class="ico maximize-2" aria-hidden="true">
+                          <use href="#icon-maximize-2"></use></svg></span
+                    ></a>
+                    <div class="attribution">
+                      <a
+                        class=""
+                        href="https://opentelemetry.io/docs/demo/screenshots/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >OpenTelemetry authors</a
+                      >
+                      · <a href="assets/licenses/otel.txt" target="_blank" rel="noopener">License</a>
+                    </div>
+                  </div>
+                  <figcaption>
+                    <button data-slide="0" aria-pressed="true">Service map</button
+                    ><button data-slide="1" aria-pressed="false">Checkout trace</button>
+                  </figcaption>
+                </figure>
+                <div class="summary">
+                  <div class="path">
+                    <svg class="ico github" aria-hidden="true"><use href="#icon-github"></use></svg
+                    ><a
+                      class=""
+                      href="https://github.com/open-telemetry/opentelemetry-demo"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >open-telemetry/opentelemetry-demo</a
+                    >
+                  </div>
+                  <h4>OpenTelemetry Astronomy Shop</h4>
+                  <div class="stack">Go · OpenTelemetry · Jaeger</div>
+                  <p>
+                    One checkout took 77.88 ms across 55 spans in the sample trace. Several spans run
+                    inside others, so adding their durations would overstate the wait. The Go handler
+                    marks when it prepares, charges and ships the order.
+                  </p>
+                  <div class="links">
+                    <a
+                      class="act"
+                      href="https://github.com/open-telemetry/opentelemetry-demo/blob/0c6828312fa25c2562310b6771b91cf9c7e56d46/src/checkout/main.go#L230-L299"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg class="ico code-xml" aria-hidden="true">
+                        <use href="#icon-code-xml"></use></svg
+                      >Trace events</a
+                    ><a
+                      class="act"
+                      href="https://opentelemetry.io/docs/demo/screenshots/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg class="ico book-open" aria-hidden="true">
+                        <use href="#icon-book-open"></use></svg
+                      >Demo docs</a
+                    >
+                  </div>
+                </div>
+              </article>
+              <article id="boutique">
+                <figure class="gallery">
+                  <div class="frame">
+                    <a
+                      class="enlarge"
+                      href="assets/images/architecture.png"
+                      aria-label="Enlarge service architecture for Google Cloud Microservices"
+                    >
+                      <img
+                        loading="lazy"
+                        width="1376"
+                        height="768"
+                        src="assets/images/architecture.png"
+                        alt="Online Boutique calls from frontend through checkout to shipping, payment, cart and email." />
+                      <span class="expand"
+                        ><svg class="ico maximize-2" aria-hidden="true">
+                          <use href="#icon-maximize-2"></use></svg></span
+                    ></a>
+                    <div class="attribution">
+                      <a
+                        class=""
+                        href="https://github.com/GoogleCloudPlatform/microservices-demo#architecture"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Google Cloud</a
+                      >
+                      · <a href="assets/licenses/google.txt" target="_blank" rel="noopener">License</a>
+                    </div>
+                  </div>
+                  <figcaption><span>Service architecture</span></figcaption>
+                </figure>
+                <div class="summary">
+                  <div class="path">
+                    <svg class="ico github" aria-hidden="true"><use href="#icon-github"></use></svg
+                    ><a
+                      class=""
+                      href="https://github.com/GoogleCloudPlatform/microservices-demo"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >GoogleCloudPlatform/microservices-demo</a
+                    >
+                  </div>
+                  <h4>Google Cloud Microservices</h4>
+                  <div class="stack">Go · gRPC · Redis</div>
+                  <p>
+                    In Online Boutique, a cart can fail to clear after payment. The checkout service
+                    retries only the cleanup. If that fails again, it logs a warning and returns the paid
+                    order without charging the customer twice.
+                  </p>
+                  <div class="links">
+                    <a
+                      class="act"
+                      href="https://github.com/GoogleCloudPlatform/microservices-demo/blob/bf5eb8237cf98aa42c3c94fd331c038738843646/src/checkoutservice/main.go#L251-L287"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg class="ico code-xml" aria-hidden="true">
+                        <use href="#icon-code-xml"></use></svg
+                      >Checkout retry</a
+                    ><a
+                      class="act"
+                      href="https://github.com/GoogleCloudPlatform/microservices-demo#architecture"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg class="ico book-open" aria-hidden="true">
+                        <use href="#icon-book-open"></use></svg
+                      >Architecture</a
+                    >
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section class="group" id="ai">
+            <h3>AI &amp; search</h3>
+            <div class="solo">
+              <article id="anythingllm">
+                <figure class="gallery">
+                  <div class="frame">
+                    <a
+                      class="enlarge"
+                      href="assets/images/retrieval.png"
+                      aria-label="Enlarge context search for AnythingLLM"
+                    >
+                      <img
+                        loading="lazy"
+                        width="2560"
+                        height="1600"
+                        src="assets/images/retrieval.png"
+                        alt="AnythingLLM shows a product roadmap response with three source citations." />
+                      <span class="expand"
+                        ><svg class="ico maximize-2" aria-hidden="true">
+                          <use href="#icon-maximize-2"></use></svg></span
+                    ></a>
+                    <div class="attribution">
+                      <a
+                        class=""
+                        href="https://docs.anythingllm.com/agent/usage/context-search"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Mintplex Labs</a
+                      >
+                    </div>
+                  </div>
+                  <div class="frame" hidden>
+                    <a
+                      class="enlarge"
+                      href="assets/images/flows.png"
+                      aria-label="Enlarge agent flow for AnythingLLM"
+                    >
+                      <img
+                        loading="lazy"
+                        width="2560"
+                        height="1600"
+                        src="assets/images/flows.png"
+                        alt="Workflow editor in the official AnythingLLM agent flows guide." />
+                      <span class="expand"
+                        ><svg class="ico maximize-2" aria-hidden="true">
+                          <use href="#icon-maximize-2"></use></svg></span
+                    ></a>
+                    <div class="attribution">
+                      <a
+                        class=""
+                        href="https://docs.anythingllm.com/agent-flows/overview"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Mintplex Labs</a
+                      >
+                    </div>
+                  </div>
+                  <figcaption>
+                    <button data-slide="0" aria-pressed="true">Context search</button
+                    ><button data-slide="1" aria-pressed="false">Agent flow</button>
+                  </figcaption>
+                </figure>
+                <div class="summary">
+                  <div class="path">
+                    <svg class="ico github" aria-hidden="true"><use href="#icon-github"></use></svg
+                    ><a
+                      class=""
+                      href="https://github.com/Mintplex-Labs/anything-llm"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >Mintplex-Labs/anything-llm</a
+                    >
+                  </div>
+                  <h4>AnythingLLM</h4>
+                  <div class="stack">JavaScript · Node.js · Vector search</div>
+                  <p>
+                    Which documents should a model see? The chat handler searches within the current
+                    workspace, drops matches below a similarity threshold and can rerank the remaining
+                    passages. Readers can check the answer against its sources.
+                  </p>
+                  <div class="links">
+                    <a
+                      class="act"
+                      href="https://github.com/Mintplex-Labs/anything-llm/blob/b99ec21d5b768c68e02a503aeafbdcdbcee0edb2/server/utils/chats/stream.js#L195-L212"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg class="ico code-xml" aria-hidden="true">
+                        <use href="#icon-code-xml"></use></svg
+                      >Retrieval code</a
+                    ><button class="act" data-run="search">
+                      <svg class="ico play" aria-hidden="true"><use href="#icon-play"></use></svg>Try
+                      rank fusion
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section class="group" id="web">
+            <h3>Web applications</h3>
+            <div class="pair">
+              <article id="actual">
+                <figure class="gallery">
+                  <div class="frame">
+                    <a
+                      class="enlarge"
+                      href="assets/images/actual.png"
+                      aria-label="Enlarge budget editor for Actual Budget"
+                    >
+                      <img
+                        loading="lazy"
+                        width="1229"
+                        height="665"
+                        src="assets/images/actual.png"
+                        alt="Adjacent August and September budgets in the Actual Budget app." />
+                      <span class="expand"
+                        ><svg class="ico maximize-2" aria-hidden="true">
+                          <use href="#icon-maximize-2"></use></svg></span
+                    ></a>
+                    <div class="attribution">
+                      <a
+                        class=""
+                        href="https://github.com/actualbudget/actual#readme"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Actual Budget</a
+                      >
+                      · <a href="assets/licenses/actual.txt" target="_blank" rel="noopener">License</a>
+                    </div>
+                  </div>
+                  <figcaption><span>Budget editor</span></figcaption>
+                </figure>
+                <div class="summary">
+                  <div class="path">
+                    <svg class="ico github" aria-hidden="true"><use href="#icon-github"></use></svg
+                    ><a
+                      class=""
+                      href="https://github.com/actualbudget/actual"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >actualbudget/actual</a
+                    >
+                  </div>
+                  <h4>Actual Budget</h4>
+                  <div class="stack">TypeScript · React · SQLite</div>
+                  <p>
+                    The budget grid stays responsive while the database does its work. The web app moves
+                    queries into a worker. On desktop, Electron runs that same background logic in a
+                    separate Node.js process.
+                  </p>
+                  <div class="links">
+                    <a
+                      class="act"
+                      href="https://github.com/actualbudget/actual/blob/master/packages/loot-core/package.json#L106-L178"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg class="ico code-xml" aria-hidden="true">
+                        <use href="#icon-code-xml"></use></svg
+                      >Platform exports</a
+                    ><a
+                      class="act"
+                      href="https://github.com/actualbudget/actual/blob/master/packages/docs/docs/contributing/project-details/architecture.md"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg class="ico book-open" aria-hidden="true">
+                        <use href="#icon-book-open"></use></svg
+                      >Architecture</a
+                    >
+                  </div>
+                </div>
+              </article>
+              <article id="joomla">
+                <figure class="gallery">
+                  <div class="frame">
+                    <a
+                      class="enlarge"
+                      href="assets/images/joomla.jpg"
+                      aria-label="Enlarge plugin dispatch for Joomla CMS"
+                    >
+                      <img
+                        loading="lazy"
+                        width="743"
+                        height="501"
+                        src="assets/images/joomla.jpg"
+                        alt="Joomla imports plugins, registers subscribed event listeners and dispatches an event." />
+                      <span class="expand"
+                        ><svg class="ico maximize-2" aria-hidden="true">
+                          <use href="#icon-maximize-2"></use></svg></span
+                    ></a>
+                    <div class="attribution">
+                      <a
+                        class=""
+                        href="https://manual.joomla.org/docs/next/building-extensions/plugins/how-plugins-work/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Joomla! Documentation</a
+                      >
+                      · <a href="assets/licenses/joomla.txt" target="_blank" rel="noopener">License</a>
+                    </div>
+                  </div>
+                  <figcaption><span>Plugin dispatch</span></figcaption>
+                </figure>
+                <div class="summary">
+                  <div class="path">
+                    <svg class="ico github" aria-hidden="true"><use href="#icon-github"></use></svg
+                    ><a
+                      class=""
+                      href="https://github.com/joomla/joomla-cms"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >joomla/joomla-cms</a
+                    >
+                  </div>
+                  <h4>Joomla CMS</h4>
+                  <div class="stack">PHP · Events · Plugins</div>
+                  <p>
+                    Joomla lets plugins change an article before it reaches the browser. The email
+                    cloaking plugin subscribes to <code>onContentPrepare</code> and transforms addresses
+                    without requiring edits to the article template.
+                  </p>
+                  <div class="links">
+                    <a
+                      class="act"
+                      href="https://github.com/joomla/joomla-cms/blob/6.2-dev/plugins/content/emailcloak/src/Extension/EmailCloak.php#L39-L110"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg class="ico code-xml" aria-hidden="true">
+                        <use href="#icon-code-xml"></use></svg
+                      >Event listener</a
+                    ><a
+                      class="act"
+                      href="https://manual.joomla.org/docs/next/building-extensions/plugins/how-plugins-work/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg class="ico book-open" aria-hidden="true">
+                        <use href="#icon-book-open"></use></svg
+                      >Plugin guide</a
+                    >
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section class="group" id="desktop">
+            <h3>Desktop &amp; mobile</h3>
+            <div class="pair">
+              <article id="joplin">
+                <figure class="gallery">
+                  <div class="frame">
+                    <a
+                      class="enlarge"
+                      href="assets/images/joplin.png"
+                      aria-label="Enlarge application architecture for Joplin"
+                    >
+                      <img
+                        loading="lazy"
+                        width="1422"
+                        height="1182"
+                        src="assets/images/joplin.png"
+                        alt="Joplin application diagram showing the front end, back end, models, services and database." />
+                      <span class="expand"
+                        ><svg class="ico maximize-2" aria-hidden="true">
+                          <use href="#icon-maximize-2"></use></svg></span
+                    ></a>
+                    <div class="attribution">
+                      <a
+                        class=""
+                        href="https://github.com/laurent22/joplin/blob/dev/readme/dev/spec/architecture.md"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Joplin</a
+                      >
+                      · <a href="assets/licenses/joplin.txt" target="_blank" rel="noopener">License</a>
+                    </div>
+                  </div>
+                  <figcaption><span>Application architecture</span></figcaption>
+                </figure>
+                <div class="summary">
+                  <div class="path">
+                    <svg class="ico github" aria-hidden="true"><use href="#icon-github"></use></svg
+                    ><a
+                      class=""
+                      href="https://github.com/laurent22/joplin"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >laurent22/joplin</a
+                    >
+                  </div>
+                  <h4>Joplin</h4>
+                  <div class="stack">TypeScript · Electron · React Native</div>
+                  <p>
+                    Desktop and mobile clients share a synchronizer. It accepts a local database and a
+                    file API, so changing the sync target does not require rewriting the note editor.
+                  </p>
+                  <div class="links">
+                    <a
+                      class="act"
+                      href="https://github.com/laurent22/joplin/blob/dev/packages/lib/Synchronizer.ts#L97-L147"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg class="ico code-xml" aria-hidden="true">
+                        <use href="#icon-code-xml"></use></svg
+                      >Synchronizer</a
+                    ><a
+                      class="act"
+                      href="https://github.com/laurent22/joplin/blob/dev/readme/dev/spec/architecture.md"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg class="ico book-open" aria-hidden="true">
+                        <use href="#icon-book-open"></use></svg
+                      >Architecture</a
+                    >
+                  </div>
+                </div>
+              </article>
+              <article id="winmerge">
+                <figure class="gallery">
+                  <div class="frame">
+                    <a
+                      class="enlarge"
+                      href="assets/images/winmerge.png"
+                      aria-label="Enlarge three-way comparison for WinMerge"
+                    >
+                      <img
+                        loading="lazy"
+                        width="1280"
+                        height="720"
+                        src="assets/images/winmerge.png"
+                        alt="Three revisions of Merge.cpp with changed lines highlighted by WinMerge." />
+                      <span class="expand"
+                        ><svg class="ico maximize-2" aria-hidden="true">
+                          <use href="#icon-maximize-2"></use></svg></span
+                    ></a>
+                    <div class="attribution">
+                      <a
+                        class=""
+                        href="https://winmerge.org/screenshots/?lang=en"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >WinMerge</a
+                      >
+                    </div>
+                  </div>
+                  <figcaption><span>Three-way comparison</span></figcaption>
+                </figure>
+                <div class="summary">
+                  <div class="path">
+                    <svg class="ico github" aria-hidden="true"><use href="#icon-github"></use></svg
+                    ><a
+                      class=""
+                      href="https://github.com/WinMerge/winmerge"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >WinMerge/winmerge</a
+                    >
+                  </div>
+                  <h4>WinMerge</h4>
+                  <div class="stack">C++ · Windows</div>
+                  <p>
+                    When two people edit the same file, which lines changed on both sides? WinMerge
+                    compares all three pairs of revisions, including the two edited copies, to build its
+                    three-pane view.
+                  </p>
+                  <div class="links">
+                    <a
+                      class="act"
+                      href="https://github.com/WinMerge/winmerge/blob/master/Src/DiffWrapper.cpp#L1300-L1347"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg class="ico code-xml" aria-hidden="true">
+                        <use href="#icon-code-xml"></use></svg
+                      >Diff engine</a
+                    ><a
+                      class="act"
+                      href="https://winmerge.org/screenshots/?lang=en"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      ><svg class="ico book-open" aria-hidden="true">
+                        <use href="#icon-book-open"></use></svg
+                      >Screenshots</a
+                    >
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="firmware" aria-label="Firmware" class="block wrap">
+        <article class="feature reversed">
+          <div class="summary">
+            <div class="path">
+              <svg class="ico git-branch" aria-hidden="true"><use href="#icon-git-branch"></use></svg
+              ><a
+                class=""
+                href="https://github.com/brucelee070195/TensorFlow-micro-Monitoring"
+                target="_blank"
+                rel="noopener noreferrer"
+                >TensorFlow-micro-Monitoring</a
+              >
+              ·
+              <a
+                class=""
+                href="https://github.com/78/xiaozhi-esp32"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Upstream</a
+              >
+            </div>
+            <h2>Connected device firmware</h2>
+            <div class="stack">C++ · ESP32 · MCP</div>
+            <p>
+              I write firmware that connects physical devices to cloud services. In Xiaozhi, the C++
+              handler checks each tool argument against its declared type and rejects missing values
+              before it schedules a device action.
+            </p>
+            <div class="links">
+              <a
+                class="act"
+                href="https://github.com/brucelee070195/TensorFlow-micro-Monitoring/blob/main/main/mcp_server.cc#L406-L461"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg class="ico code-xml" aria-hidden="true"><use href="#icon-code-xml"></use></svg>Tool
+                validation</a
+              ><a
+                class="act"
+                href="https://github.com/78/xiaozhi-esp32"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><svg class="ico github" aria-hidden="true"><use href="#icon-github"></use></svg>Xiaozhi
+                ESP32</a
+              >
+            </div>
+          </div>
+          <figure class="gallery">
+            <div class="frame">
+              <a
+                class="enlarge"
+                href="assets/images/mcp.jpg"
+                aria-label="Enlarge mcp tool calls for Connected device firmware"
+              >
+                <img
+                  loading="lazy"
+                  width="640"
+                  height="427"
+                  src="assets/images/mcp.jpg"
+                  alt="The Xiaozhi project diagram distinguishes local device commands and cloud tools through MCP." />
+                <span class="expand"
+                  ><svg class="ico maximize-2" aria-hidden="true">
+                    <use href="#icon-maximize-2"></use></svg></span
+              ></a>
+              <div class="attribution">
+                <a
+                  class=""
+                  href="https://github.com/78/xiaozhi-esp32"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Xiaozhi ESP32</a
+                >
+                · <a href="assets/licenses/mcp.txt" target="_blank" rel="noopener">License</a>
+              </div>
+            </div>
+            <figcaption><span>MCP tool calls</span></figcaption>
+          </figure>
+        </article>
+        <div class="additional">
+          <svg class="ico code-xml" aria-hidden="true"><use href="#icon-code-xml"></use></svg>
+          <div>
+            Related repository ·
+            <a
+              class=""
+              href="https://github.com/brucelee070195/Drone-Control-ESP32-MQTT"
+              target="_blank"
+              rel="noopener noreferrer"
+              >DroneBridge web settings</a
+            >
+            <span>·</span>
+            <a
+              class=""
+              href="https://github.com/DroneBridge/ESP32"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Upstream project</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href="#samples"
+          ><svg class="ico code-xml" aria-hidden="true"><use href="#icon-code-xml"></use></svg> Bruce
+          Lee</a
+        >
+        <div>
+          <a href="sources.html" target="_blank" rel="noopener">Sources &amp; licenses</a
+          ><a class="" href="https://github.com/brucelee070195" target="_blank" rel="noopener noreferrer"
+            ><svg class="ico github" aria-hidden="true"><use href="#icon-github"></use></svg>GitHub</a
+          >
+        </div>
+      </div>
+    </footer>
+    <dialog id="runner" aria-labelledby="rtitle">
+      <div class="bar">
+        <div class="kicker">
+          <svg class="ico terminal" aria-hidden="true"><use href="#icon-terminal"></use></svg> JavaScript
+        </div>
+        <button
+          type="button"
+          id="closerun"
+          class="iconbtn"
+          aria-label="Close code example"
+          title="Close code example"
+          autofocus
+        >
+          <svg class="ico x" aria-hidden="true"><use href="#icon-x"></use></svg>
+        </button>
+      </div>
+      <h2 id="rtitle"></h2>
+      <p id="rdesc"></p>
+      <div class="options" id="presets" role="group" aria-label="Sample inputs"></div>
+      <label for="payload">Input <small>Editable JSON</small></label>
+      <textarea id="payload" maxlength="12000" spellcheck="false" rows="7"></textarea>
+      <div class="resultbar">
+        <strong>Output</strong
+        ><button id="execute" class="run">
+          <svg class="ico play" aria-hidden="true"><use href="#icon-play"></use></svg>Run again
+        </button>
+      </div>
+      <pre id="out" aria-live="polite"></pre>
+      <div class="modalfoot">
+        <a href="src/stream.js" id="sourcefile" target="_blank" rel="noopener">View source</a
+        ><span>Runs locally in your browser</span>
+      </div>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="visualtitle">
+      <div class="bar">
+        <strong id="visualtitle"></strong>
+        <div class="zoomtools">
+          <button type="button" id="less" class="iconbtn" aria-label="Zoom out" title="Zoom out">
+            <svg class="ico zoom-out" aria-hidden="true"><use href="#icon-zoom-out"></use></svg></button
+          ><button type="button" id="fit" class="iconbtn" aria-label="Fit image" title="Fit image">
+            <svg class="ico rotate-ccw" aria-hidden="true">
+              <use href="#icon-rotate-ccw"></use>
+            </svg></button
+          ><button type="button" id="more" class="iconbtn" aria-label="Zoom in" title="Zoom in">
+            <svg class="ico zoom-in" aria-hidden="true"><use href="#icon-zoom-in"></use></svg></button
+          ><button
+            type="button"
+            id="closepic"
+            class="iconbtn"
+            aria-label="Close image"
+            title="Close image"
+            autofocus
+          >
+            <svg class="ico x" aria-hidden="true"><use href="#icon-x"></use></svg>
+          </button>
+        </div>
+      </div>
+      <div id="viewport" tabindex="0" aria-label="Image viewer"><img id="original" alt="" /></div>
+      <div class="modalfoot">
+        <div id="credit"></div>
+        <a id="full" target="_blank" rel="noopener">Full resolution</a>
+      </div>
+    </dialog>
+  </body>
+</html>
