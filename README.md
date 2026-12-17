@@ -93,3 +93,11 @@ I write C++ firmware that connects physical devices to the cloud. In [Xiaozhi ES
 ---
 
 [Image credits and licenses](SOURCES.md) · [All repositories](https://github.com/brucelee070195?tab=repositories)
+
+## Contact
+
+- [Discord](https://discord.com/users/bruce00874_33956)
+
+- ## Contact
+
+- [Discord](https://discord.com/users/bruce00874_33956)
