@@ -97,4 +97,7 @@ I write C++ firmware that connects physical devices to the cloud. In [Xiaozhi ES
 ## Contact
 
 - [Discord](https://discord.com/users/bruce00874_33956)
+- 
+## Contact
 
+- [Discord](https://discord.com/users/bruce00874_33956)
