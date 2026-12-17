@@ -22,6 +22,10 @@
       inputs: {
         Complete: [{ text: "Hello, " }, { text: "Bruce." }, { done: true }],
         Interrupted: [{ text: "Part of an answer" }],
+        "Final token": [
+          { text: "Almost " },
+          { text: "done!", done: true }
+        ],
         "Server error": [{ text: "Here is " }, { error: "Service unavailable" }],
       },
       run(chunks) {
