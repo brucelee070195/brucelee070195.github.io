@@ -58,10 +58,7 @@
           { id: "B", rev: 3, state: "Paid" },
           { id: "A", rev: 2, state: "Shipped" },
         ],
-        "Tied revisions": [
-          { id: "A", rev: 2, state: "Paid" },
-          { id: "A", rev: 2, state: "Cancelled" },
-        ],
+        "Tied revisions": [{ id: "A", rev: 2, state: "Paid" }, { id: "A", rev: 2, state: "Cancelled" }, ],
       },
       run(events) {
         if (
